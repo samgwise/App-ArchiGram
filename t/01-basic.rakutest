@@ -1,0 +1,11 @@
+use Test;
+use App::ArchiGram;
+
+plan 3;
+
+# Test basic module loading
+lives-ok { require App::ArchiGram; }, 'Can load main module';
+lives-ok { require App::ArchiGram::Core; }, 'Can load Core module';
+lives-ok { require App::ArchiGram::CLI; }, 'Can load CLI module';
+
+done-testing;

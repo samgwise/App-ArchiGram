@@ -1,0 +1,29 @@
+{
+  "authors": [
+    "Samuel Gillespie"
+  ],
+  "build-depends": [
+  ],
+  "depends": [
+    "JSON::Fast"
+  ],
+  "description": "Platform architecture diagram generator from data files to SVG",
+  "license": "Artistic-2.0",
+  "name": "App::ArchiGram",
+  "perl": "6.d",
+  "provides": {
+    "App::ArchiGram": "lib/App/ArchiGram.rakumod"
+  },
+  "resources": [
+  ],
+  "source-url": "",
+  "tags": [
+    "diagram",
+    "architecture",
+    "svg",
+    "visualization"
+  ],
+  "test-depends": [
+  ],
+  "version": "0.0.1"
+}

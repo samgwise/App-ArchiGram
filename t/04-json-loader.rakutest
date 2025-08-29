@@ -1,0 +1,34 @@
+use Test;
+use App::ArchiGram::DataLoader::JSON;
+
+plan 11;
+
+my $loader = JSONLoader.new;
+ok $loader.defined, 'JSONLoader created successfully';
+
+# Test supported extensions
+my @extensions = $loader.supported-extensions;
+is @extensions.elems, 1, 'Correct number of supported extensions';
+is @extensions[0], 'json', 'JSON extension supported';
+
+# Test can-handle method
+ok $loader.can-handle('test.json'), 'Can handle .json files';
+nok $loader.can-handle('test.yaml'), 'Cannot handle .yaml files';
+
+# Test palette loading
+my $palette-file = 't/data/palettes/test-palette.json';
+lives-ok { 
+    my $palette = $loader.load-palette($palette-file);
+    is $palette.id, 'test-palette', 'Loaded palette has correct ID';
+    is $palette.element-count, 2, 'Palette has correct number of elements';
+}, 'Palette loading works';
+
+# Test diagram loading
+my $diagram-file = 't/data/diagrams/test-diagram.json';
+lives-ok {
+    my $diagram = $loader.load-diagram($diagram-file);
+    is $diagram.id, 'test-diagram', 'Loaded diagram has correct ID';
+    is $diagram.instance-count, 2, 'Diagram has correct number of instances';
+}, 'Diagram loading works';
+
+done-testing;

@@ -1,0 +1,55 @@
+{
+  "id": "test-palette",
+  "name": "Test Palette",
+  "description": "A simple palette for testing",
+  "version": "1.0.0",
+  "elements": [
+    {
+      "id": "server",
+      "name": "Server",
+      "type": "compute",
+      "description": "Generic server component",
+      "width": 120,
+      "height": 80,
+      "shape": "rectangle",
+      "color": "#4CAF50",
+      "border-color": "#2E7D32",
+      "connection-points": [
+        {
+          "id": "top",
+          "name": "Top",
+          "x": 0.5,
+          "y": 0.0,
+          "direction": "in"
+        },
+        {
+          "id": "bottom",
+          "name": "Bottom",
+          "x": 0.5,
+          "y": 1.0,
+          "direction": "out"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "name": "Database",
+      "type": "storage",
+      "description": "Database storage",
+      "width": 100,
+      "height": 100,
+      "shape": "circle",
+      "color": "#2196F3",
+      "border-color": "#1976D2",
+      "connection-points": [
+        {
+          "id": "input",
+          "name": "Input",
+          "x": 0.5,
+          "y": 0.0,
+          "direction": "in"
+        }
+      ]
+    }
+  ]
+}

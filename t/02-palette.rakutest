@@ -1,0 +1,61 @@
+use Test;
+use App::ArchiGram::Palette;
+
+plan 15;
+
+# Test ConnectionPoint creation
+my $cp = ConnectionPoint.new(
+    id => 'top',
+    name => 'Top Connection',
+    x => 0.5,
+    y => 0.0,
+    direction => 'out',
+    type => 'data'
+);
+
+ok $cp.defined, 'ConnectionPoint created successfully';
+is $cp.id, 'top', 'ConnectionPoint ID correct';
+is $cp.direction, 'out', 'ConnectionPoint direction correct';
+is $cp.gist, 'ConnectionPoint<top: Top Connection @ (0.5, 0)>', 'ConnectionPoint gist format correct';
+
+# Test Element creation
+my $element = Element.new(
+    id => 'web-server',
+    name => 'Web Server',
+    type => 'server',
+    width => 120.0,
+    height => 80.0,
+    color => '#4CAF50'
+);
+
+ok $element.defined, 'Element created successfully';
+is $element.id, 'web-server', 'Element ID correct';
+is $element.type, 'server', 'Element type correct';
+is $element.width, 120, 'Element width correct';
+
+# Test adding connection points to element
+$element.add-connection-point($cp);
+is $element.connection-points.elems, 1, 'Connection point added to element';
+
+my $found-cp = $element.get-connection-point('top');
+ok $found-cp.defined, 'Connection point found by ID';
+is $found-cp.id, 'top', 'Retrieved connection point has correct ID';
+
+# Test Palette creation
+my $palette = Palette.new(
+    id => 'test-palette',
+    name => 'Test Palette',
+    description => 'A test palette for unit tests'
+);
+
+ok $palette.defined, 'Palette created successfully';
+is $palette.element-count, 0, 'New palette has no elements';
+
+# Test adding elements to palette
+$palette.add-element($element);
+is $palette.element-count, 1, 'Element added to palette';
+
+my $found-element = $palette.get-element('web-server');
+ok $found-element.defined && $found-element.id eq 'web-server', 'Element found in palette by ID';
+
+done-testing;

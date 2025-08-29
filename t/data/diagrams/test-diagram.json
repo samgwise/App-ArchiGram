@@ -1,0 +1,38 @@
+{
+  "id": "test-diagram",
+  "name": "Test Diagram",
+  "description": "A simple test diagram",
+  "width": 600,
+  "height": 400,
+  "palette-refs": ["test-palette"],
+  "instances": [
+    {
+      "id": "web1",
+      "element-id": "server",
+      "palette-id": "test-palette",
+      "x": 100,
+      "y": 50,
+      "label": "Web Server"
+    },
+    {
+      "id": "db1",
+      "element-id": "database",
+      "palette-id": "test-palette",
+      "x": 300,
+      "y": 200,
+      "label": "Main DB"
+    }
+  ],
+  "flows": [
+    {
+      "id": "web-to-db",
+      "from-instance": "web1",
+      "from-port": "bottom",
+      "to-instance": "db1",
+      "to-port": "input",
+      "label": "Query",
+      "type": "data",
+      "color": "#666"
+    }
+  ]
+}

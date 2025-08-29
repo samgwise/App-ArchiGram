@@ -1,0 +1,66 @@
+use Test;
+use App::ArchiGram::Diagram;
+
+plan 13;
+
+# Test ElementInstance creation
+my $instance = ElementInstance.new(
+    id => 'web1',
+    element-id => 'web-server',
+    palette-id => 'server-palette',
+    x => 100.0,
+    y => 50.0,
+    scale => 1.2
+);
+
+ok $instance.defined, 'ElementInstance created successfully';
+is $instance.id, 'web1', 'ElementInstance ID correct';
+is $instance.x, 100, 'ElementInstance X position correct';
+is $instance.scale, 1.2, 'ElementInstance scale correct';
+
+# Test Flow creation
+my $flow = Flow.new(
+    id => 'flow1',
+    from-instance => 'web1',
+    to-instance => 'db1',
+    type => 'data',
+    color => '#FF5722',
+    label => 'Database Query'
+);
+
+ok $flow.defined, 'Flow created successfully';
+is $flow.from-instance, 'web1', 'Flow from-instance correct';
+is $flow.to-instance, 'db1', 'Flow to-instance correct';
+is $flow.label, 'Database Query', 'Flow label correct';
+
+# Test Layout creation
+my $layout = Layout.new(
+    type => 'hierarchical',
+    spacing-x => 200.0,
+    direction => 'left-right'
+);
+
+ok $layout.defined, 'Layout created successfully';
+is $layout.type, 'hierarchical', 'Layout type correct';
+
+# Test Diagram creation and manipulation
+my $diagram = Diagram.new(
+    id => 'test-diagram',
+    name => 'Test Diagram',
+    width => 1000.0,
+    height => 700.0
+);
+
+ok $diagram.defined, 'Diagram created successfully';
+
+# Add instance and flow to diagram
+$diagram.add-instance($instance);
+$diagram.add-flow($flow);
+
+is $diagram.instance-count, 1, 'Instance added to diagram';
+
+# Test validation (should fail since 'db1' instance doesn't exist)
+my @errors = $diagram.validate();
+ok @errors.elems > 0, 'Diagram validation detects missing instance';
+
+done-testing;
